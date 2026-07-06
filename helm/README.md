@@ -18,3 +18,18 @@
 | 10 | [named template과 _helpers.tpl — 반복 블록을 재사용하기](./10-named-template과-helpers) | 반복되는 블록을 어떻게 재사용하는가? | define · include · tpl, 컨텍스트 ., 이름·라벨 규칙 |
 | 11 | [내 매니페스트를 chart로 — raw를 동작하는 chart로 옮기기](./11-내-매니페스트를-chart로) | 이미 있는 Deployment·Service·ConfigMap·Ingress를 어떻게 chart로 옮기는가? | 값 추출 · _helpers · if/range, values 오버레이, helm test |
 | 12 | [Helm vs Kubernetes 경계 — 어디까지 Helm이고 어디부터 k8s인가](./12-Helm-vs-Kubernetes-경계) | 어디까지 Helm 책임이고 어디부터 k8s 책임인가? | manifest 제출 vs rollout, deployed≠health, reconcile은 k8s, --atomic |
+| 13 | [chart 설계 원칙 — 무엇을 노출하고 무엇을 숨기는가](./13-chart-설계-원칙) | 어떤 값을 노출하고 어떤 값은 숨겨야 하는가? | fullnameOverride·nameOverride, resources·ingress·nodeSelector·tolerations·affinity 노출 |
+| 14 | [values 설계 — 값 구조를 어떻게 설계하는가](./14-values-설계) | 값 구조를 어떻게 설계하는가? | 계층·병합·우선순위, global, -f 순서, --set 오버라이드 |
+| 15 | [schema 검증 — values 입력을 강제하기](./15-schema-검증) | values 입력을 어떻게 강제·검증하는가? | values.schema.json, helm lint, CI 연결 |
+| 16 | [의존성과 subchart — chart가 다른 chart를 품는 법](./16-의존성과-subchart) | chart가 다른 chart를 어떻게 품는가? | dependencies·condition·alias·import-values, helm dependency update |
+| 17 | [OCI registry — chart를 저장·공유하기](./17-OCI-registry) | chart를 어떻게 저장·공유하고 의존성을 어디서 가져오는가? | helm push/pull oci://, dependency from OCI, registry login |
+| 18 | [CRD와 Helm — 왜 특별 취급하는가](./18-CRD와-Helm) | Helm은 CRD를 왜 특별 취급하고, 업그레이드는 왜 문제가 되는가? | crds/·--skip-crds·installCRDs, upgrade 기본 비지원, Operator |
+| 19 | [library chart — 공통부를 떼어내기](./19-library-chart) | 여러 chart의 공통부를 어떻게 떼어내는가? | type: library, define·include, 공통 템플릿 재사용 |
+| 20 | [hooks — 설치·업그레이드 전후에 작업 끼우기](./20-hooks) | 설치·업그레이드 전후에 작업을 어떻게 끼우는가? | pre/post-install·upgrade, hook-weight, delete-policy |
+| 21 | [테스트·검증 — chart가 맞게 동작하는지 확인하기](./21-테스트-검증) | chart가 맞게 렌더·동작하는지 어떻게 검증하는가? | helm lint·template·test, helm-unittest |
+| 22 | [버전 전략 — version과 appVersion](./22-버전-전략) | chart `version`·`appVersion`을 어떻게 올리고 breaking change를 알리는가? | SemVer, version vs appVersion, breaking change |
+| 23 | [CI에서 Helm — 검증·버전·publish 자동화](./23-CI에서-Helm) | chart를 어떻게 자동으로 검증·버전·publish하는가? | GitHub Actions, lint→template→schema→unit→integration→push |
+| 24 | [Secret 공급 — 누가 만들고 누가 소비하는가](./24-Secret-공급) | Secret은 누가 만들고 누가 소비하는가? | helm-secrets·SOPS, External Secrets·CSI Secret Store |
+| 25 | [출처·서명 — chart의 출처를 보증하기](./25-출처-서명) | chart의 출처를 어떻게 보증하는가? | provenance, helm package --sign, helm verify |
+| 26 | [Release 전략 — release를 어떻게 쪼개는가](./26-Release-전략) | release를 어떻게 쪼개고 배치하는가? | app=release 경계, umbrella·app-of-apps·app-of-charts |
+| 27 | [GitOps에서 Helm — 선언적 배포에 얹기](./27-GitOps에서-Helm) | Helm을 선언적 배포 시스템에 어떻게 얹는가? | Argo CD·Flux, Helm as renderer, values·multiple sources |

@@ -16,3 +16,7 @@
 | 9 | [remote state](./9-remote-state) | state를 어떻게 공용 저장소로 옮기고 동시 작업을 막는가? | backend "s3", use_lockfile, 부트스트랩, init -migrate-state |
 | 10 | [리소스 라이프사이클](./10-리소스-라이프사이클) | 리소스의 변경·리네임·기존 자원 편입을 어떻게 다루는가? | in-place vs replace, lifecycle, moved, import |
 | 11 | [환경이 둘이 되면 무엇이 깨지는가](./11-환경이-둘이-되면-무엇이-깨지는가) | multi-env로 가면 Terraform만으로는 어디가 부족한가? | workspace, 폴더 분리, backend 중복, terraform.workspace |
+| 12 | [Terragrunt 첫 걸음](./12-Terragrunt-첫-걸음) | backend 설정 반복을 어떻게 없애는가? | terragrunt.hcl, include, generate "backend", DRY |
+| 13 | [모듈 의존성](./13-모듈-의존성) | 모듈 간 의존을 어떻게 잇는가? | dependency, mock_outputs, run --all, 의존 그래프 |
+| 14 | [멀티 환경·멀티 리전 폴더 구조](./14-멀티-환경-멀티-리전-폴더-구조) | 여러 환경·리전을 어떤 폴더 구조로 나누는가? | dev/stg/prd, region 분기, 공통값 위치, inputs |
+| 15 | [PR 기반 워크플로](./15-PR-기반-워크플로) | PR로 plan·apply·리뷰·drift 감지를 어떻게 자동화하는가? | PR plan, apply, 코드 리뷰, drift 감지, CI |
