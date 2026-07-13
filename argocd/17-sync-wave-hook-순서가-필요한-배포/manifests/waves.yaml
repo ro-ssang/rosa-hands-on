@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"       # 가장 먼저 — 나머지가 살 공간
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: caches.demo.rosa.dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"       # CRD 등록 — Cache 타입을 API에 알린다
+spec:
+  group: demo.rosa.dev
+  scope: Namespaced
+  names: { kind: Cache, plural: caches, singular: cache }
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema: { openAPIV3Schema: { type: object } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cache-operator
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"        # operator — Cache CR을 처리할 컨트롤러
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: cache-operator } }
+  template:
+    metadata: { labels: { app: cache-operator } }
+    spec:
+      containers: [{ name: operator, image: nginx:1.27.0 }]
+---
+apiVersion: demo.rosa.dev/v1
+kind: Cache                                    # CRD가 먼저 등록돼야 이 객체가 유효하다
+metadata:
+  name: shop-cache
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"        # 앱 계층 — CRD·operator 뒤에
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"        # 앱 — 인프라가 준비된 뒤 뜬다
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      containers: [{ name: web, image: nginx:1.27.0 }]

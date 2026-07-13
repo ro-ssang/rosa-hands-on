@@ -1,0 +1,49 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/hook: PreSync                    # Sync 전 — 스키마 마이그레이션
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded # 성공하면 Job 정리
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: migrate/migrate:v4.17.0
+          args: ["-path=/migrations", "-database=$(DB_URL)", "up"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: smoke-test
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/hook: PostSync                   # Sync 후 — 배포 검증
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke
+          image: curlimages/curl:8.7.1
+          args: ["-fsS", "http://web.shop.svc/healthz"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: notify-failure
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/hook: SyncFail                   # sync가 실패했을 때만 실행
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: notify
+          image: curlimages/curl:8.7.1
+          args: ["-fsS", "-XPOST", "http://alertmanager.shop.svc/notify"]
