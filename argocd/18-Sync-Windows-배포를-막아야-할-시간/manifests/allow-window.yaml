@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-core
+  namespace: argocd
+spec:
+  description: core 팀 프로젝트 — 평일 업무시간에만 배포를 허용한다
+  sourceRepos: ['*']
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: '*'
+  syncWindows:
+    - kind: allow
+      schedule: '0 9 * * 1-5'   # 평일(월~금) 09:00 시작
+      duration: 9h              # 18:00까지
+      applications: ['*']
+      manualSync: false
+      timeZone: Asia/Seoul

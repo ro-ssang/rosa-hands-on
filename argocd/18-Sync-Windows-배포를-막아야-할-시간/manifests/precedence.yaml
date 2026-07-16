@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-batch
+  namespace: argocd
+spec:
+  description: 종일 허용하되 새벽 정비 2시간만 막는다 — 겹치면 deny가 이긴다
+  sourceRepos: ['*']
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: '*'
+  syncWindows:
+    - kind: allow
+      schedule: '0 0 * * *'     # 매일 00:00 시작
+      duration: 24h             # 종일 열려 있는 allow
+      applications: ['*']
+      manualSync: false
+      timeZone: Asia/Seoul
+    - kind: deny
+      schedule: '0 2 * * *'     # 매일 02:00 시작 (DB 정비)
+      duration: 2h              # 04:00까지
+      applications: ['*']
+      manualSync: false
+      timeZone: Asia/Seoul

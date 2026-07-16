@@ -21,3 +21,4 @@
 | 15 | [Secret 관리](./15-Secret-관리-SOPS-sealed-secrets-External-Secrets-rotation) | Git에 평문 secret을 안 두고 어떻게 다루고 회전시키는가? | SOPS, sealed-secrets, External Secrets, rotation |
 | 16 | [Image Update](./16-Image-Update-이미지-태그는-누가-올리는가) | 이미지 태그는 누가 올리는가? | Argo CD Image Updater, CI, Renovate |
 | 17 | [sync wave·hook](./17-sync-wave-hook-순서가-필요한-배포) | 순서가 필요한 배포를 어떻게 단계로 나누는가? | sync-wave, resource hooks, PreSync·Sync·PostSync·SyncFail |
+| 18 | [Sync Windows](./18-Sync-Windows-배포를-막아야-할-시간) | 배포를 막아야 할 시간이 있다면? | syncWindows, allow·deny, cron schedule, manualSync, timeZone |
